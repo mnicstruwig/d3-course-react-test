@@ -12,17 +12,31 @@ import { useState } from 'react';
 function App() {
 
   const [search, setSearch] = useState('');
+  const [toggledTypes, setToggledTypes] = useState([]);
 
   const query = search.trim().toLowerCase();
   const matchingPokemon = pokemon.filter((record) =>
     record.name.toLowerCase().includes(query)
   )
 
+
+  function toggleType(type) {
+    setToggledTypes((previousTypes) => {
+      if (previousTypes.includes(type)){
+        return previousTypes.filter((currentType) => currentType !== type);
+      }
+
+      return [...previousTypes, type];
+    })
+  }
+
   return (
     <div>
       <Header
         searchTerm={search}
         updateSearchTerm={setSearch}
+        toggledTypes={toggledTypes}
+        onTypeToggle={toggleType}
       />
     <PokemonGrid>
       {matchingPokemon.map((record, index) => (
