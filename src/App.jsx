@@ -15,8 +15,13 @@ function App() {
   const [toggledTypes, setToggledTypes] = useState([]);
 
   const query = search.trim().toLowerCase();
-  const matchingPokemon = pokemon.filter((record) =>
-    record.name.toLowerCase().includes(query)
+  console.log(pokemon);
+  const matchingPokemon = pokemon.filter((record) => {
+    const matchesName = record.name.toLowerCase().includes(query);
+    const matchesType = toggledTypes.length === 0 || record.types.some((type) => toggledTypes.includes(type));
+
+    return matchesName && matchesType
+  }
   )
 
 
